@@ -1,0 +1,19 @@
+# yazi.toml
+[mgr]
+show_hidden = true
+
+[opener]
+edit-file = [
+	{ run = 'nvim "$@"', block = true, for = "unix", desc = "Neovim" },
+	{ run = 'nvim %*',   block = true, for = "windows", desc = "Neovim" },
+]
+edit-dir = [
+	{ run = 'cd "$0"; exec nvim', block = true, for = "unix", desc = "Neovim here" },
+	{ run = 'cmd /s /c "cd /d %0 && nvim"', block = true, for = "windows", desc = "Neovim here" },
+]
+
+[open]
+prepend_rules = [
+	{ mime = "inode/directory", use = "edit-dir" },
+	{ mime = "text/*",          use = "edit-file" },
+]
